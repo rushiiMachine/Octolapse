@@ -382,10 +382,10 @@ class GcodeTrigger(Trigger):
                         elif not state.is_in_position and not state.in_path_position:
                             # Make sure the previous X,Y is in position
                             logger.debug("GcodeTrigger - Waiting on Position.")
-                        elif not trigger_position.last_extrusion_height:
-                            logger.debug(
-                                "GcodeTrigger - Waiting for at least one extrusion on a previous layer."
-                            )
+                        # elif not trigger_position.last_extrusion_height:
+                        #     logger.debug(
+                        #         "GcodeTrigger - Waiting for at least one extrusion on a previous layer."
+                        #     )
                         elif not utility.greater_than_or_equal(
                                 trigger_position.z, trigger_position.last_extrusion_height
                         ):
