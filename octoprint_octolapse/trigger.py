@@ -387,7 +387,7 @@ class GcodeTrigger(Trigger):
                         #         "GcodeTrigger - Waiting for at least one extrusion on a previous layer."
                         #     )
                         elif not utility.greater_than_or_equal(
-                                trigger_position.z, trigger_position.last_extrusion_height
+                                trigger_position.z, trigger_position.last_extrusion_height or 0
                         ):
                             # The extruder is below the last extrusion height, do not take a snapshot else we might
                             # run into the part!
